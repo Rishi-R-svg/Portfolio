@@ -33,17 +33,16 @@ const Contact = () => {
       }, 4000);
       reset();
     } catch (err) {
-      setToastMsg(err.response?.data?.message || "Something went wrong");
+      setToastMsg(err.message || err.response?.data?.message || "Something went wrong");
       setToast(true);
       setTimeout(() => setToast(false), 4000);
     }
   }
 
   const glassStyle = {
-    backgroundColor: isimgtrue ? "rgba(20, 20, 20, 0.6)" : "rgba(255, 255, 255, 0.4)",
-    backdropFilter: "blur(12px)",
+    backgroundColor: isimgtrue ? "rgba(20, 20, 20, 0.85)" : "rgba(255, 255, 255, 0.85)",
     border: isimgtrue ? "1px solid rgba(255, 255, 255, 0.1)" : "1px solid rgba(0, 0, 0, 0.1)",
-    boxShadow: isimgtrue ? "0 4px 30px rgba(0, 0, 0, 0.5)" : "0 4px 30px rgba(0, 0, 0, 0.1)",
+    boxShadow: isimgtrue ? "0 4px 20px rgba(0, 0, 0, 0.4)" : "0 4px 20px rgba(0, 0, 0, 0.08)",
     color: isimgtrue ? "white" : "black",
   };
 
@@ -92,7 +91,7 @@ const Contact = () => {
             
             <div className="info-item">
               <span className="info-label">Email Me</span>
-              <a href="mailto:contact@rishi.dev" className="info-value">rishikumarsing2004@gmail.com</a>
+              <a href="mailto:rishikumarsing2004@gmail.com" className="info-value">rishikumarsing2004@gmail.com</a>
             </div>
 
             <div className="social-links-container">

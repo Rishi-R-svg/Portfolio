@@ -1,8 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, createContext } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
-import { createContext } from "react";
-import Lenis from "lenis";
 
 import Skills from "./components/Skills";
 import About from "./components/About";
@@ -62,21 +60,6 @@ const ChangeContext = createContext();
 
 function App() {
   let [isimgtrue, setbool] = useState(true);
-
-  useEffect(() => {
-    const lenis = new Lenis();
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
 
   return (
     <ChangeContext.Provider value={{ isimgtrue, setbool }}>

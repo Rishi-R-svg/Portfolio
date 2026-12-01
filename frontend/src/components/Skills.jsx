@@ -22,10 +22,9 @@ const Skills = () => {
   const { isimgtrue } = useContext(ChangeContext);
 
   const glassStyle = {
-    backgroundColor: isimgtrue ? "rgba(20, 20, 20, 0.6)" : "rgba(255, 255, 255, 0.4)",
-    backdropFilter: "blur(12px)",
+    backgroundColor: isimgtrue ? "rgba(20, 20, 20, 0.85)" : "rgba(255, 255, 255, 0.85)",
     border: isimgtrue ? "1px solid rgba(255, 255, 255, 0.1)" : "1px solid rgba(0, 0, 0, 0.1)",
-    boxShadow: isimgtrue ? "0 4px 30px rgba(0, 0, 0, 0.5)" : "0 4px 30px rgba(0, 0, 0, 0.1)",
+    boxShadow: isimgtrue ? "0 4px 20px rgba(0, 0, 0, 0.4)" : "0 4px 20px rgba(0, 0, 0, 0.08)",
     color: isimgtrue ? "white" : "black",
   };
 
@@ -69,7 +68,7 @@ const Skills = () => {
     >
       <div className="glow-bg" style={{ opacity: isimgtrue ? 0.6 : 0.3 }}></div>
 
-      <motion.div 
+      <motion.div
         className="skills-header"
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -80,7 +79,7 @@ const Skills = () => {
         <p className="subtitle">The tools and technologies I use to bring ideas to life.</p>
       </motion.div>
 
-      <motion.div 
+      <motion.div
         className="skills-grid"
         variants={container}
         initial="hidden"
@@ -92,19 +91,19 @@ const Skills = () => {
             <div className="icon-wrapper">
               <img src={skill.icon} alt={skill.name} />
             </div>
-            
+
             <div className="skill-info">
               <h3>{skill.name}</h3>
               <div className="progress-container">
                 <div className="progress-label">
-                    <span>Proficiency</span>
-                    <span>{skill.percent}</span>
+                  <span>Proficiency</span>
+                  <span>{skill.percent}</span>
                 </div>
                 <div className="progress-bg">
-                    <div 
-                        className="progress-fill" 
-                        style={{ width: skill.percent }}
-                    ></div>
+                  <div
+                    className="progress-fill"
+                    style={{ width: skill.percent }}
+                  ></div>
                 </div>
               </div>
             </div>

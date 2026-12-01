@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="rishiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1cd5e2" />
+      <stop offset="100%" stop-color="#992dce" />
+    </linearGradient>
+    <linearGradient id="rishiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#16102b" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#rishiBg)" stroke="url(#rishiGrad)" stroke-width="3" />
+  <path
+    d="M21 47V17H34.5C40.5 17 44.5 20.5 44.5 26C44.5 30.3 42 33.4 37.8 34.5L45.5 47H38.2L31.4 35.4H27.2V47H21ZM27.2 30.2H34C36.8 30.2 38.4 28.6 38.4 26C38.4 23.4 36.8 22 34 22H27.2V30.2Z"
+    fill="url(#rishiGrad)"
+  />
+  <circle cx="46" cy="46" r="3" fill="#1cd5e2" />
+</svg>

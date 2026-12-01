@@ -2,7 +2,7 @@
   min-height: 100vh;
   width: 100%;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   padding: 120px 5% 50px 5%;
   font-family: 'Poppins', sans-serif;
   z-index: 1;
@@ -16,15 +16,9 @@
   transform: translateX(50%);
   width: 60vw;
   height: 60vw;
-  background: radial-gradient(circle, rgba(122, 59, 209, 0.4) 0%, rgba(0,0,0,0) 70%);
-  filter: blur(80px);
+  background: radial-gradient(circle, rgba(122, 59, 209, 0.35) 0%, rgba(122, 59, 209, 0.12) 35%, rgba(0, 0, 0, 0) 70%);
   z-index: -1;
-  animation: blob-move 10s infinite alternate ease-in-out;
-}
-
-@keyframes blob-move {
-  0% { transform: translate(50%, 0); }
-  100% { transform: translate(40%, 50px); }
+  pointer-events: none;
 }
 
 .toast-message, .success-message {

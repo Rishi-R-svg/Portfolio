@@ -16,14 +16,22 @@ const Projects = () => {
   const { isimgtrue } = useContext(ChangeContext);
 
   const glassStyle = {
-    backgroundColor: isimgtrue ? "rgba(20, 20, 20, 0.6)" : "rgba(255, 255, 255, 0.4)",
-    backdropFilter: "blur(12px)",
+    backgroundColor: isimgtrue ? "rgba(20, 20, 20, 0.85)" : "rgba(255, 255, 255, 0.85)",
     border: isimgtrue ? "1px solid rgba(255, 255, 255, 0.1)" : "1px solid rgba(0, 0, 0, 0.1)",
-    boxShadow: isimgtrue ? "0 4px 30px rgba(0, 0, 0, 0.5)" : "0 4px 30px rgba(0, 0, 0, 0.1)",
+    boxShadow: isimgtrue ? "0 4px 20px rgba(0, 0, 0, 0.4)" : "0 4px 20px rgba(0, 0, 0, 0.08)",
     color: isimgtrue ? "white" : "black",
   };
 
   const clientProjects = [
+    {
+      id: 103,
+      title: "FIP",
+      subtitle: "Federation of Indian Professionals",
+      img: "https://res.cloudinary.com/jasggng0/image/upload/v1796118121/FIP.png",
+      stack: ["React", "Supabase", "PostgreSQL", "Razorpay"],
+      desc: "The Federation of Indian Professionals (FIP) is a premier professional network dedicated to bringing together Chartered Accountants, Company Secretaries, Cost Accountants, Advocates, Tax Professionals, and other finance and legal professionals on a common platform for growth, learning, and collaboration.",
+      live: "https://www.fipin.org/",
+    },
     {
       id: 101,
       title: "StockCheck360",
@@ -102,9 +110,9 @@ const Projects = () => {
   ];
 
   const renderProjectCard = (project) => (
-    <motion.div 
-      key={project.id} 
-      className="project-card" 
+    <motion.div
+      key={project.id}
+      className="project-card"
       style={glassStyle}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -112,12 +120,14 @@ const Projects = () => {
       viewport={{ once: true, margin: "-50px" }}
     >
       <div className="card-image">
-        <img src={project.img} alt={project.title} />
-        <div className="card-overlay">
-          <a href={project.live} target="_blank" rel="noopener noreferrer" className="view-btn">
-            View Live ↗
-          </a>
-        </div>
+        <img src={project.img} alt={project.title} loading="lazy" decoding="async" />
+        {project.live && (
+          <div className="card-overlay">
+            <a href={project.live} target="_blank" rel="noopener noreferrer" className="view-btn">
+              View Live ↗
+            </a>
+          </div>
+        )}
       </div>
 
       <div className="card-content">
@@ -125,7 +135,7 @@ const Projects = () => {
           <h2>{project.title}</h2>
           <span>{project.subtitle}</span>
         </div>
-        
+
         <div className="tech-tags">
           {project.stack.map((tech, i) => (
             <span key={i} className="tech-tag">{tech}</span>
@@ -147,7 +157,7 @@ const Projects = () => {
     >
       <div className="glow-bg" style={{ opacity: isimgtrue ? 0.6 : 0.3 }}></div>
 
-      <motion.div 
+      <motion.div
         className="project-heading"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -158,7 +168,7 @@ const Projects = () => {
       </motion.div>
 
       <div className="projects-category">
-        <motion.h2 
+        <motion.h2
           className="category-title"
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -167,14 +177,14 @@ const Projects = () => {
         >
           Professional <span className="highlight">Projects</span>
         </motion.h2>
-        
+
         {clientProjects.length > 0 ? (
           <div className="project-grid">
             {clientProjects.map(renderProjectCard)}
           </div>
         ) : (
-          <motion.div 
-            className="empty-state" 
+          <motion.div
+            className="empty-state"
             style={glassStyle}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -187,7 +197,7 @@ const Projects = () => {
       </div>
 
       <div className="projects-category">
-        <motion.h2 
+        <motion.h2
           className="category-title"
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
